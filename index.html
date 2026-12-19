@@ -1,239 +1,295 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-    <meta name="google-site-verification" content="2gVVmDEVxIq6ZIeo7vSQMW5VzSsTz9b_M8gj-T-55D4" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>shravan Kumar Gond</title>
-  
- <link rel="stylesheet" href="style.css">
+  <meta name="google-site-verification" content="2gVVmDEVxIq6ZIeo7vSQMW5VzSsTz9b_M8gj-T-55D4">
+  <title>Shravan Attendance - Employee Duty Management</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.5;
+      padding: 14px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #0f172a);
+      color: #ffffff;
+      padding: 20px 16px;
+      border-radius: 14px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      text-transform: capitalize;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      text-transform: capitalize;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      color: #1e293b;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    h3 {
+      font-size: 0.96rem;
+      color: #334155;
+      margin: 12px 0 6px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #334155;
+      margin: 10px 0 4px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="time"],
+    input[type="date"],
+    input[type="month"],
+    input[type="file"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      color: #0f172a;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid #2563eb;
+      border-color: #2563eb;
+      background-color: #ffffff;
+    }
+
+    button {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #2563eb;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    button:active {
+      background-color: #1e40af;
+    }
+
+    #photoPreview {
+      display: none;
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      margin-top: 6px;
+    }
+
+    #employeeList {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    #employeeList li {
+      padding: 9px 10px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    #attendanceHistory,
+    #monthlyReport,
+    #salaryResult,
+    #systemResult {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: #1e293b;
+      overflow-x: auto;
+    }
+
+    #securityStatus {
+      font-size: 0.92rem;
+      color: #15803d;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: #64748b;
+      padding: 12px 0 6px;
+    }
+  </style>
 </head>
-
 <body>
-    <div class="container">
+  <div class="container">
+    <header>
+      <h1>Shravan Attendance</h1>
+      <p>Employee Duty Management</p>
+    </header>
 
-    <!-- Your Existing Attendance App HTML -->
+    <main>
+      <section id="employee" class="card">
+        <h2>Employee Details</h2>
+        <label for="employeeName">Employee Name</label>
+        <input type="text" id="employeeName" placeholder="Enter employee name">
+        <button type="button" onclick="addEmployee()">Add Employee</button>
 
-</div>
-  <!--app header-->
-  <header>
-    <h1>shravan attendance</h1>
-    <p>employee duty management</p>
-    
-  </header>
-  <Main>
-    <!--employee name-->
-    <section id="employee">
-      <h2>employee details</h2>
-      <label>employee name</label>
-      <input type="text" id="employeeName"
-placeholder="Enter employee name">
+        <h3>Employee Photo</h3>
+        <input type="file" id="employeePhoto" accept="image/*">
+        <img id="photoPreview" alt="Employee Photo">
       </section>
-      <section>
-      <button type="button" onclick="addEmployee()">
-    Add Employee
-</button>
+
+      <section class="card">
+        <h2>Duty In</h2>
+        <label for="dutyIn">Duty Shift Time</label>
+        <input type="time" id="dutyIn">
+        <button type="button" onclick="dutyIn()">Duty In</button>
       </section>
-      
-<!-- Employee Photo -->
-<h3>Employee Photo</h3>
 
-<input
-    type="file"
-    id="employeePhoto"
-    accept="image/*"
->
+      <section class="card">
+        <h2>Duty Out</h2>
+        <label for="dutyOut">Duty End Time</label>
+        <input type="time" id="dutyOut">
+        <button type="button" onclick="dutyOut()">Duty Out</button>
+      </section>
 
-<br><br>
+      <section id="overtime" class="card">
+        <h2>Overtime (OT)</h2>
+        <label for="otHours">OT Hours</label>
+        <input type="number" id="otHours" placeholder="Enter OT hours" min="0" step="0.5">
+        <button type="button" onclick="calculateDuty()">Calculate Duty &amp; OT</button>
+      </section>
 
-<img
-    id="photoPreview"
-    width="120"
-    height="120"
-    style="display:none; object-fit:cover;"
->
+      <section id="labour-list" class="card">
+        <h2>Employee Management &amp; Labour List</h2>
+        <label for="searchEmployee">Search Employee</label>
+        <input type="text" id="searchEmployee" placeholder="Search Employee Name" oninput="showEmployees()">
+        <ul id="employeeList">
+          <li>No Employee Added Yet</li>
+        </ul>
+      </section>
 
-      <!-- duty in-->
-      <h2>duty in</h2>
-      <label>duty sift time</label>
-      <input type="time" id="dutyIn">
-      <button type="button" onclick="dutyIn()">
-    Duty In
-</button>
-    <!--duty out-->
-    
-      <h2>duty out</h2>
-      <label>duty end time</label>
-      <input type="time" id="dutyOut">
-      <button type="button" onclick="dutyIn()">Duty In</button>
-<button type="button" onclick="dutyOut()">Duty Out</button>
-      
-    <!-- overtime -->
-    <section id="overtime">
-      <h2>overtime ot</h2>
-      <label> ot hurs</label>
-      <input type="number" id="otHours">
-      placeholder="entar ot hours"
-      main="0"
-      step="0.5">
-      <button type="button" onclick="calculateDuty()">
-    Calculate Duty & OT
-</button>
-    </section>
-  <!-- labout list-->
-  <section id="labour -list">
-    <h2>labour list</h2>
-      <ul id="employeeList">
-    <li>No Employee Added Yet</li>
-</ul>
-  </section>
-  </main>
-  
-<!-- PART 5 - EMPLOYEE MANAGEMENT -->
+      <section class="card">
+        <h2>Attendance History</h2>
+        <label for="historyDate">Select Date</label>
+        <input type="date" id="historyDate">
+        <button type="button" onclick="showAttendanceHistory()">Search History</button>
+        <div id="attendanceHistory"></div>
+      </section>
 
-<h2>Employee Management</h2>
+      <section class="card">
+        <h2>Employee Attendance</h2>
+        <label for="attendanceEmployee">Select Employee</label>
+        <select id="attendanceEmployee">
+          <option value="">Select Employee</option>
+        </select>
+        <button type="button" onclick="loadAttendanceEmployee()">Load Employee</button>
+      </section>
 
-<input
-    type="text"
-    id="searchEmployee"
-    placeholder="Search Employee Name"
-    oninput="showEmployees()"
->
+      <section class="card">
+        <h2>Monthly Attendance Report</h2>
+        <label for="reportMonth">Select Month</label>
+        <input type="month" id="reportMonth">
+        <button type="button" onclick="showMonthlyReport()">Generate Report</button>
+        <div id="monthlyReport"></div>
+      </section>
 
-<h2>Labour List</h2>
+      <section class="card">
+        <h2>Salary Calculator</h2>
+        <label for="salaryName">Employee Name</label>
+        <input type="text" id="salaryName" placeholder="Employee Name">
 
-<!-- PART 6 - ATTENDANCE HISTORY -->
+        <label for="monthlySalary">Monthly Salary</label>
+        <input type="number" id="monthlySalary" placeholder="Monthly Salary" min="0">
 
-<h2>Attendance History</h2>
+        <label for="dutyDays">Duty Days</label>
+        <input type="number" id="dutyDays" placeholder="Total Duty Days" min="0">
 
-<input
-    type="date"
-    id="historyDate"
->
+        <label for="salaryOT">OT Hours</label>
+        <input type="number" id="salaryOT" placeholder="Total OT Hours" min="0" step="0.5">
 
-<button onclick="showAttendanceHistory()">
-    Search History
-</button>
+        <label for="otRate">OT Rate Per Hour</label>
+        <input type="number" id="otRate" placeholder="OT Rate" min="0">
 
-<div id="attendanceHistory"></div>
+        <button type="button" onclick="calculateSalary()">Calculate Salary</button>
+        <div id="salaryResult"></div>
+      </section>
 
+      <section id="backupSection" class="card">
+        <h2>Data Backup &amp; Restore</h2>
+        <button type="button" onclick="backupData()">Download Backup</button>
 
-<ul id="employeeList"></ul>
+        <h3>Restore Data</h3>
+        <input type="file" id="restoreFile" accept=".json,application/json">
+        <button type="button" onclick="restoreData()">Restore Backup</button>
+      </section>
 
-<!-- PART 9 - EMPLOYEE ATTENDANCE CONNECTION -->
+      <section id="systemCheck" class="card">
+        <h2>System Testing</h2>
+        <button type="button" onclick="runSystemCheck()">Check My App</button>
+        <div id="systemResult"></div>
+      </section>
 
-<h2>Employee Attendance</h2>
+      <section class="card">
+        <h2>🔐 Data Security</h2>
+        <p id="securityStatus">आपका डेटा फोन में सेव है।</p>
+        <button type="button" onclick="checkDataSecurity()">Check Data Security</button>
+      </section>
+    </main>
 
-<label>Select Employee</label>
+    <footer>
+      <p>2026 Shravan Attendance App</p>
+    </footer>
+  </div>
 
-<select id="attendanceEmployee">
-    <option value="">Select Employee</option>
-</select>
-
-<button type="button" onclick="loadAttendanceEmployee()">
-    Load Employee
-</button>
-
-
-
-  <!-- footer -->
-  <footer>
-    <p>2026 shravan attendance app</p>
-  </footer>
   <script src="script.js"></script>
 </body>
 </html>
-
-
-<!-- PART 7 - MONTHLY REPORT -->
-
-<h2>Monthly Attendance Report</h2>
-
-<input type="month" id="reportMonth">
-
-<button onclick="showMonthlyReport()">
-    Generate Report
-</button>
-
-<div id="monthlyReport"></div>
-
-<!-- PART 8 - SALARY CALCULATOR -->
-
-<h2>Salary Calculator</h2>
-
-<label>Employee Name</label>
-<input type="text" id="salaryName"
-placeholder="Employee Name">
-
-<label>Monthly Salary</label>
-<input type="number" id="monthlySalary"
-placeholder="Monthly Salary">
-
-<label>Duty Days</label>
-<input type="number" id="dutyDays"
-placeholder="Total Duty Days">
-
-<label>OT Hours</label>
-<input type="number" id="salaryOT"
-placeholder="Total OT Hours">
-
-<label>OT Rate Per Hour</label>
-<input type="number" id="otRate"
-placeholder="OT Rate">
-
-<button onclick="calculateSalary()">
-Calculate Salary
-</button>
-
-<div id="salaryResult"></div>
-
-<!-- PART 12 - BACKUP AND RESTORE -->
-
-<section id="backupSection">
-
-    <h2>Data Backup & Restore</h2>
-
-    <button type="button" onclick="backupData()">
-        Download Backup
-    </button>
-
-    <h3>Restore Data</h3>
-
-    <input
-        type="file"
-        id="restoreFile"
-        accept=".json,application/json"
-    >
-
-    <button type="button" onclick="restoreData()">
-        Restore Backup
-    </button>
-
-</section>
-
-<!-- PART 13 - SYSTEM CHECK -->
-
-<section id="systemCheck">
-
-    <h2>System Testing</h2>
-
-    <button type="button" onclick="runSystemCheck()">
-        Check My App
-    </button>
-
-    <div id="systemResult"></div>
-
-</section>
-<!-- DATA SECURITY -->
-<div class="card">
-    <h2>🔐 Data Security</h2>
-
-    <p id="securityStatus">
-        आपका डेटा फोन में सेव है।
-    </p>
-
-    <button onclick="checkDataSecurity()">
-        Check Data Security
-    </button>
-</div>
