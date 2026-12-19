@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="google-site-verification" content="2gVVmDEVxIq6ZIeo7vSQMW5VzSsTz9b_M8gj-T-55D4" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>shravan Kumar Gond</title>
+  
+ <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+
+    <!-- Your Existing Attendance App HTML -->
+
+</div>
+  <!--app header-->
+  <header>
+    <h1>shravan attendance</h1>
+    <p>employee duty management</p>
+    
+  </header>
+  <Main>
+    <!--employee name-->
+    <section id="employee">
+      <h2>employee details</h2>
+      <label>employee name</label>
+      <input type="text" id="employeeName"
+placeholder="Enter employee name">
+      </section>
+      <section>
+      <button type="button" onclick="addEmployee()">
+    Add Employee
+</button>
+      </section>
+      
+<!-- Employee Photo -->
+<h3>Employee Photo</h3>
+
+<input
+    type="file"
+    id="employeePhoto"
+    accept="image/*"
+>
+
+<br><br>
+
+<img
+    id="photoPreview"
+    width="120"
+    height="120"
+    style="display:none; object-fit:cover;"
+>
+
+      <!-- duty in-->
+      <h2>duty in</h2>
+      <label>duty sift time</label>
+      <input type="time" id="dutyIn">
+      <button type="button" onclick="dutyIn()">
+    Duty In
+</button>
+    <!--duty out-->
+    
+      <h2>duty out</h2>
+      <label>duty end time</label>
+      <input type="time" id="dutyOut">
+      <button type="button" onclick="dutyIn()">Duty In</button>
+<button type="button" onclick="dutyOut()">Duty Out</button>
+      
+    <!-- overtime -->
+    <section id="overtime">
+      <h2>overtime ot</h2>
+      <label> ot hurs</label>
+      <input type="number" id="otHours">
+      placeholder="entar ot hours"
+      main="0"
+      step="0.5">
+      <button type="button" onclick="calculateDuty()">
+    Calculate Duty & OT
+</button>
+    </section>
+  <!-- labout list-->
+  <section id="labour -list">
+    <h2>labour list</h2>
+      <ul id="employeeList">
+    <li>No Employee Added Yet</li>
+</ul>
+  </section>
+  </main>
+  
+<!-- PART 5 - EMPLOYEE MANAGEMENT -->
+
+<h2>Employee Management</h2>
+
+<input
+    type="text"
+    id="searchEmployee"
+    placeholder="Search Employee Name"
+    oninput="showEmployees()"
+>
+
+<h2>Labour List</h2>
+
+<!-- PART 6 - ATTENDANCE HISTORY -->
+
+<h2>Attendance History</h2>
+
+<input
+    type="date"
+    id="historyDate"
+>
+
+<button onclick="showAttendanceHistory()">
+    Search History
+</button>
+
+<div id="attendanceHistory"></div>
+
+
+<ul id="employeeList"></ul>
+
+<!-- PART 9 - EMPLOYEE ATTENDANCE CONNECTION -->
+
+<h2>Employee Attendance</h2>
+
+<label>Select Employee</label>
+
+<select id="attendanceEmployee">
+    <option value="">Select Employee</option>
+</select>
+
+<button type="button" onclick="loadAttendanceEmployee()">
+    Load Employee
+</button>
+
+
+
+  <!-- footer -->
+  <footer>
+    <p>2026 shravan attendance app</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+<!-- PART 7 - MONTHLY REPORT -->
+
+<h2>Monthly Attendance Report</h2>
+
+<input type="month" id="reportMonth">
+
+<button onclick="showMonthlyReport()">
+    Generate Report
+</button>
+
+<div id="monthlyReport"></div>
+
+<!-- PART 8 - SALARY CALCULATOR -->
+
+<h2>Salary Calculator</h2>
+
+<label>Employee Name</label>
+<input type="text" id="salaryName"
+placeholder="Employee Name">
+
+<label>Monthly Salary</label>
+<input type="number" id="monthlySalary"
+placeholder="Monthly Salary">
+
+<label>Duty Days</label>
+<input type="number" id="dutyDays"
+placeholder="Total Duty Days">
+
+<label>OT Hours</label>
+<input type="number" id="salaryOT"
+placeholder="Total OT Hours">
+
+<label>OT Rate Per Hour</label>
+<input type="number" id="otRate"
+placeholder="OT Rate">
+
+<button onclick="calculateSalary()">
+Calculate Salary
+</button>
+
+<div id="salaryResult"></div>
+
+<!-- PART 12 - BACKUP AND RESTORE -->
+
+<section id="backupSection">
+
+    <h2>Data Backup & Restore</h2>
+
+    <button type="button" onclick="backupData()">
+        Download Backup
+    </button>
+
+    <h3>Restore Data</h3>
+
+    <input
+        type="file"
+        id="restoreFile"
+        accept=".json,application/json"
+    >
+
+    <button type="button" onclick="restoreData()">
+        Restore Backup
+    </button>
+
+</section>
+
+<!-- PART 13 - SYSTEM CHECK -->
+
+<section id="systemCheck">
+
+    <h2>System Testing</h2>
+
+    <button type="button" onclick="runSystemCheck()">
+        Check My App
+    </button>
+
+    <div id="systemResult"></div>
+
+</section>
+<!-- DATA SECURITY -->
+<div class="card">
+    <h2>🔐 Data Security</h2>
+
+    <p id="securityStatus">
+        आपका डेटा फोन में सेव है।
+    </p>
+
+    <button onclick="checkDataSecurity()">
+        Check Data Security
+    </button>
+</div>
